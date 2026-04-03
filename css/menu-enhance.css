@@ -1,0 +1,74 @@
+body {
+    background-color: rgb(72 111 206);
+    font-family: "Open Sans", sans-serif;
+}
+
+ul {
+    display: flex;
+    align-items: center;
+    padding: 0 5rem;
+    height: 8.2rem;
+    background-color: rgb(62 92 202);
+}
+
+ul li {
+    font-size: 2rem;
+    width: calc(100% / 8);
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+ul li:first-of-type {
+    background-color: rgb(251 251 251);
+}
+ul li:not(:first-of-type) a {
+    color: white;
+}
+
+ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+
+ul li:hover {
+    background-color: rgb(237, 255, 134);
+}
+
+ul li:hover a {
+    color: black;
+}
+
+ul li:active a {
+    text-decoration: underline;
+}
+
+ul li {
+    position: relative;
+}
+
+ul li::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.1rem;
+    height: 60%;
+    background-color: #ccc;
+}
+
+ul li:last-child::after {
+    display: none;
+} 
+
+ul li::before {
+    content: "\25b6";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}

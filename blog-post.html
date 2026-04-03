@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - CSS Pseudo Elements</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* 1. Tùy chỉnh ::selection: Thay đổi màu khi bôi đen văn bản */
+        ::selection {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* 2. Dùng :not() cho tất cả heading ngoại trừ h1 */
+        :is(h2, h3, h4, h5, h6):not(h1) {
+            color: #2980b9;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .post-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        /* 3. Sử dụng ::first-letter: Tạo kiểu drop cap cho đoạn văn đầu tiên */
+        .content p.intro::first-letter {
+            font-size: 4rem;
+            font-weight: bold;
+            float: left;
+            margin-right: 10px;
+            line-height: 1;
+            color: var(--accent-color);
+            font-family: Georgia, serif;
+        }
+
+        /* 4. Sử dụng ::first-line: Làm nổi bật dòng đầu tiên của mỗi đoạn */
+        .content p::first-line {
+            font-weight: bold;
+            color: #444;
+        }
+
+        /* 5. Sử dụng ::before: Thêm dấu ngoặc kép trang trí cho blockquote */
+        blockquote {
+            font-style: italic;
+            background: #f9f9f9;
+            padding: 20px 50px;
+            position: relative;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        blockquote::before {
+            content: "“"; /* Thêm dấu ngoặc kép */
+            font-size: 80px;
+            color: var(--accent-color);
+            position: absolute;
+            left: 10px;
+            top: -10px;
+            font-family: Georgia, serif;
+            opacity: 0.3;
+        }
+
+        /* 6. Phần Comment & :nth-of-type(): Tạo kiểu khác nhau cho các comment */
+        .comment-section {
+            margin-top: 50px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+
+        .comment {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Tạo màu nền xen kẽ cho comment */
+        .comment:nth-of-type(odd) {
+            background-color: #f2f2f2;
+        }
+
+        .comment:nth-of-type(even) {
+            background-color: #ffffff;
+            border: 1px solid #eee;
+        }
+
+        /* 7. Hiệu ứng hover cho từng comment */
+        .comment:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            display: block;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <article class="blog-post">
+        <h1>Bí quyết làm chủ CSS Pseudo-elements</h1>
+        
+        <img src="https://unsplash.com" alt="Lập trình CSS" class="post-image">
+
+        <div class="content">
+            <p class="intro">
+                Pseudo-elements trong CSS là những công cụ vô cùng mạnh mẽ cho phép bạn tạo kiểu cho những phần cụ thể của một phần tử mà không cần thêm mã HTML dư thừa. Chúng giúp website của bạn trở nên tinh tế và chuyên nghiệp hơn rất nhiều.
+            </p>
+
+            <p>
+                Khi bạn kết hợp chúng với các Pseudo-classes, khả năng tùy biến giao diện gần như là vô tận. Từ việc tạo ra những chữ cái lớn đầu dòng (Drop cap) cho đến việc tùy chỉnh màu sắc khi người dùng bôi đen văn bản.
+            </p>
+
+            <blockquote>
+                Lập trình không chỉ là gõ mã cho máy tính hiểu, mà còn là nghệ thuật trình bày ý tưởng cho con người thưởng thức.
+            </blockquote>
+
+            <h2>Tại sao nên sử dụng :not()?</h2>
+            <p>
+                Selector :not() giúp bạn loại trừ các phần tử không muốn áp dụng style. Điều này cực kỳ hữu ích khi bạn muốn định dạng chung cho các tiêu đề phụ nhưng muốn giữ nguyên tiêu đề chính (H1) của bài viết.
+            </p>
+        </div>
+
+        <section class="comment-section">
+            <h3>Bình luận (3)</h3>
+            
+            <div class="comment">
+                <span class="comment-author">Nguyễn Văn A</span>
+                <p>Bài viết rất chi tiết và dễ hiểu, cảm ơn tác giả!</p>
+            </div>
+
+            <div class="comment">
+                <span class="comment-author">Trần Thị B</span>
+                <p>Mình thích cách bạn sử dụng ::first-letter, nhìn trang blog rất nghệ thuật.</p>
+            </div>
+
+            <div class="comment">
+                <span class="comment-author">Lê Văn C</span>
+                <p>Có cách nào kết hợp thêm animation vào các pseudo-element này không bạn?</p>
+            </div>
+        </section>
+    </article>
+
+</body>
+</html>
